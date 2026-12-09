@@ -14,18 +14,18 @@
 Summary:	Recursive, validating DNS resolver
 Summary(pl.UTF-8):	Rekurencyjny, weryfikujący resolver DNS
 Name:		unbound
-Version:	1.26.2
+Version:	1.26.3
 Release:	1
 License:	BSD
 Group:		Applications/Network
 Source0:	https://www.unbound.net/downloads/%{name}-%{version}.tar.gz
-# Source0-md5:	4e6e12ff9a7ce64844d270276df5a3a0
+# Source0-md5:	eb96753998bae07fc7db7e9ee749d9d4
 Source1:	%{name}.init
 Source2:	%{name}.service
 Source3:	https://data.iana.org/root-anchors/icannbundle.pem
 # Source3-md5:	1f1cfd84c28747d911792ea5fbb25c7b
 Source4:	ftp://ftp.internic.net/domain/named.cache
-# Source4-md5:	2ca2f4c310dec3ea9d959baf35da7774
+# Source4-md5:	51b7ca5941aad8c2932ae1f3fd08fc04
 Patch0:		%{name}-default_trust_anchor.patch
 Patch1:		%{name}-sh.patch
 Patch2:		swig4.5.patch
