@@ -57,7 +57,7 @@ Requires(postun):	/usr/sbin/userdel
 Requires(pre):	/bin/id
 Requires(pre):	/usr/sbin/useradd
 Requires:	systemd-units >= 38
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Suggests:	openssl-tools
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
@@ -102,8 +102,8 @@ Biblioteka współdzielona Unbound.
 Summary:	Header files for unbound library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki unbound
 Group:		Development/Libraries
-Requires:	%{name}-libs = %{version}-%{release}
-Requires:	openssl-devel >= 1.0.0
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
+Requires:	openssl-devel%{?_isa} >= 1.0.0
 
 %description devel
 Header files for unbound library.
@@ -115,7 +115,7 @@ Pliki nagłówkowe biblioteki unbound.
 Summary:	Static unbound library
 Summary(pl.UTF-8):	Statyczna biblioteka unbound
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static unbound library.
@@ -127,7 +127,7 @@ Statyczna biblioteka unbound.
 Summary:	Python interface to unbound library
 Summary(pl.UTF-8):	Pythonowy interfejs do biblioteki unbound
 Group:		Libraries/Python
-Requires:	%{name}-libs = %{version}-%{release}
+Requires:	%{name}-libs%{?_isa} = %{version}-%{release}
 Obsoletes:	python-unbound < 1.13.1-2
 
 %description -n python3-unbound
@@ -252,12 +252,12 @@ fi
 
 %files libs
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libunbound.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libunbound.so.8
+%{_libdir}/libunbound.so.*.*.*
+%ghost %{_libdir}/libunbound.so.8
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libunbound.so
+%{_libdir}/libunbound.so
 %{_pkgconfigdir}/libunbound.pc
 %{_includedir}/unbound.h
 %{_mandir}/man3/libunbound.3*
@@ -272,7 +272,7 @@ fi
 %if %{with python}
 %files -n python3-unbound
 %defattr(644,root,root,755)
-%attr(755,root,root) %{py3_sitedir}/_unbound.so*
+%{py3_sitedir}/_unbound.so
 %{py3_sitedir}/__pycache__/unbound*.pyc
 %{py3_sitedir}/unbound.py
 %{py3_sitedir}/unboundmodule.py
